@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-white: #ffffff;
+  --color-light-green: #eaf5ed;
+  --color-medical-green: #438b62;
+  --color-medical-green-hover: #35724f;
+  --color-soft-gold: #d5b46a;
+  --color-dark-text: #24332b;
+  --color-light-bg: #f7faf7;
+  --color-muted-text: #68766d;
+  --color-border: #e3ebe5;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1da851;
+
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+  --shadow-card: 0 4px 18px -6px rgba(36, 51, 43, 0.08);
+  --shadow-card-hover: 0 10px 26px -10px rgba(36, 51, 43, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface-white: var(--color-white);
+  --color-surface-tint: var(--color-light-bg);
+  --color-green-soft: var(--color-light-green);
+  --color-green-medical: var(--color-medical-green);
+  --color-green-medical-hover: var(--color-medical-green-hover);
+  --color-gold-soft: var(--color-soft-gold);
+  --color-ink-dark: var(--color-dark-text);
+  --color-ink-muted: var(--color-muted-text);
+  --color-line-subtle: var(--color-border);
+  --color-wa: var(--color-whatsapp);
+  --color-wa-hover: var(--color-whatsapp-hover);
+
+  --font-sans: var(--font-sans-en), var(--font-sans-hi), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: var(--color-white);
+  color: var(--color-dark-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+:lang(hi) {
+  line-height: 1.85;
+}
+
+::selection {
+  background-color: var(--color-light-green);
+  color: var(--color-dark-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-medical-green);
+  outline-offset: 2px;
+}
+
+.clinic-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.clinic-section {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.clinic-card-shadow {
+  box-shadow: var(--shadow-card);
+}
+
+.clinic-card-shadow:hover {
+  box-shadow: var(--shadow-card-hover);
 }
