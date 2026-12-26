@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { CLINIC_CONFIG } from "@/lib/constants";
 import { NAV_ITEMS } from "@/lib/clinic-data";
@@ -40,8 +41,8 @@ export function Header({ locale, onLocaleChange }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-line-subtle bg-surface-white">
       <Container className="flex min-h-16 items-center justify-between gap-3 py-2">
-        <a
-          href="#top"
+        <Link
+          href="/"
           onClick={() => setMenuOpen(false)}
           className="flex min-w-0 items-center gap-2.5 text-left font-semibold text-ink-dark"
         >
@@ -54,17 +55,17 @@ export function Header({ locale, onLocaleChange }: HeaderProps) {
           <span className="truncate text-sm sm:text-base">
             {CLINIC_CONFIG.name[locale]}
           </span>
-        </a>
+        </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex">
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.key}
               href={item.href}
               className="text-sm font-medium text-ink-muted transition-colors hover:text-green-medical"
             >
               {item.label[locale]}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -83,7 +84,7 @@ export function Header({ locale, onLocaleChange }: HeaderProps) {
 
         <button
           type="button"
-          onClick={() =>  setMenuOpen((prev) => !prev)  }
+          onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -112,14 +113,14 @@ export function Header({ locale, onLocaleChange }: HeaderProps) {
 
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
-                <a
+                <Link
                   key={item.key}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   className="rounded-[0.5rem] px-3 py-2.5 text-sm font-medium text-ink-dark transition-colors hover:bg-surface-tint"
                 >
                   {item.label[locale]}
-                </a>
+                </Link>
               ))}
             </nav>
 

@@ -6,8 +6,8 @@ export const DEFAULT_LOCALE: Locale = "en";
 // Replace all placeholders with verified clinic details after setup approval.
 export const CLINIC_CONFIG: ClinicConfig = {
   name: {
-    en: "[Clinic Name Placeholder]",
-    hi: "[क्लिनिक का नाम प्लेसहोल्डर]",
+    en: "Nature Health Care",
+    hi: "नेचर हेल्थ केयर",
   },
   phoneDisplay: "[+91-00000-00000]",
   phoneHref: "tel:",

@@ -15,6 +15,8 @@ export interface DoctorProfileData {
   experience: BilingualText;
   summary: BilingualText;
   photoAlt: BilingualText;
+  expertise: readonly BilingualText[];
+  consultationNote: BilingualText;
 }
 
 export interface ClinicServiceItem {
@@ -22,6 +24,8 @@ export interface ClinicServiceItem {
   slug: string;
   title: BilingualText;
   summary: BilingualText;
+  detailedDescription: BilingualText;
+  preparationNotes: readonly BilingualText[];
   iconName: "stethoscope" | "heartPulse" | "clipboardCheck" | "shieldCheck";
 }
 
@@ -46,4 +50,19 @@ export interface BlogPreviewItem {
   excerpt: BilingualText;
   dateLabel: BilingualText;
   imageAlt: BilingualText;
+  attribution: BilingualText;
+  bodyParagraphs: readonly BilingualText[];
+  isPlaceholder: true;
+}
+
+export interface ConsultationSlotItem {
+  id: string;
+  days: BilingualText;
+  hours: BilingualText;
+}
+
+export interface PrivacySectionItem {
+  id: string;
+  heading: BilingualText;
+  body: BilingualText;
 }

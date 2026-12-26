@@ -2,18 +2,20 @@ import type {
   AdvantageItem,
   BlogPreviewItem,
   ClinicServiceItem,
+  ConsultationSlotItem,
   DoctorProfileData,
   NavItem,
   PlaceholderReviewItem,
+  PrivacySectionItem,
 } from "@/types/content";
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { key: "home", href: "#top", label: { en: "Home", hi: "होम" } },
-  { key: "about", href: "#about-doctor", label: { en: "About Doctor", hi: "डॉक्टर परिचय" } },
-  { key: "services", href: "#services", label: { en: "Services", hi: "सेवाएं" } },
-  { key: "reviews", href: "#reviews", label: { en: "Reviews", hi: "समीक्षाएं" } },
-  { key: "blog", href: "#blog", label: { en: "Health Blog", hi: "स्वास्थ्य ब्लॉग" } },
-  { key: "contact", href: "#location", label: { en: "Contact", hi: "संपर्क" } },
+  { key: "home", href: "/", label: { en: "Home", hi: "होम" } },
+  { key: "about", href: "/doctor", label: { en: "About Doctor", hi: "डॉक्टर परिचय" } },
+  { key: "services", href: "/services", label: { en: "Services", hi: "सेवाएं" } },
+  { key: "reviews", href: "/reviews", label: { en: "Reviews", hi: "समीक्षाएं" } },
+  { key: "blog", href: "/blog", label: { en: "Health Blog", hi: "स्वास्थ्य ब्लॉग" } },
+  { key: "contact", href: "/contact", label: { en: "Contact", hi: "संपर्क" } },
 ];
 
 export const HERO_COPY = {
@@ -63,6 +65,16 @@ export const DOCTOR_PROFILE: DoctorProfileData = {
     en: "Placeholder portrait frame for the consulting physician",
     hi: "परामर्श चिकित्सक के लिए प्लेसहोल्डर फ़ोटो फ़्रेम",
   },
+  expertise: [
+    { en: "[Expertise Area 1 Placeholder]", hi: "[विशेषज्ञता क्षेत्र 1 प्लेसहोल्डर]" },
+    { en: "[Expertise Area 2 Placeholder]", hi: "[विशेषज्ञता क्षेत्र 2 प्लेसहोल्डर]" },
+    { en: "[Expertise Area 3 Placeholder]", hi: "[विशेषज्ञता क्षेत्र 3 प्लेसहोल्डर]" },
+    { en: "[Expertise Area 4 Placeholder]", hi: "[विशेषज्ञता क्षेत्र 4 प्लेसहोल्डर]" },
+  ],
+  consultationNote: {
+    en: "Placeholder: Confirm walk-in vs. appointment timing directly with the clinic.",
+    hi: "प्लेसहोल्डर: वॉक-इन या अपॉइंटमेंट समय की पुष्टि सीधे क्लिनिक से करें।",
+  },
 };
 
 export const SERVICES_DATA: readonly ClinicServiceItem[] = [
@@ -74,6 +86,14 @@ export const SERVICES_DATA: readonly ClinicServiceItem[] = [
       en: "Replace with an approved clinic service description.",
       hi: "स्वीकृत क्लिनिक सेवा विवरण से बदलें।",
     },
+    detailedDescription: {
+      en: "Placeholder detailed overview for Service 1. Add verified scope, duration, and patient guidance once approved.",
+      hi: "सेवा 1 के लिए प्लेसहोल्डर विस्तृत विवरण। स्वीकृति के बाद सत्यापित दायरा और मार्गदर्शन जोड़ें।",
+    },
+    preparationNotes: [
+      { en: "[Preparation Note 1 Placeholder]", hi: "[तैयारी नोट 1 प्लेसहोल्डर]" },
+      { en: "[Preparation Note 2 Placeholder]", hi: "[तैयारी नोट 2 प्लेसहोल्डर]" },
+    ],
     iconName: "stethoscope",
   },
   {
@@ -84,6 +104,13 @@ export const SERVICES_DATA: readonly ClinicServiceItem[] = [
       en: "Replace with an approved preventive or follow-up service.",
       hi: "स्वीकृत निवारक या फ़ॉलो-अप सेवा से बदलें।",
     },
+    detailedDescription: {
+      en: "Placeholder detailed overview for Service 2. Replace with approved clinic follow-up or screening details.",
+      hi: "सेवा 2 के लिए प्लेसहोल्डर विस्तृत विवरण। अनुमोदित फ़ॉलो-अप या जांच जानकारी से बदलें।",
+    },
+    preparationNotes: [
+      { en: "[Preparation Note 1 Placeholder]", hi: "[तैयारी नोट 1 प्लेसहोल्डर]" },
+    ],
     iconName: "clipboardCheck",
   },
   {
@@ -94,6 +121,13 @@ export const SERVICES_DATA: readonly ClinicServiceItem[] = [
       en: "Replace with an approved long-term care overview.",
       hi: "स्वीकृत दीर्घकालिक देखभाल विवरण से बदलें।",
     },
+    detailedDescription: {
+      en: "Placeholder detailed overview for Service 3. Do not add unverified medical outcomes or guarantees.",
+      hi: "सेवा 3 के लिए प्लेसहोल्डर विस्तृत विवरण। बिना सत्यापन के कोई दावा न जोड़ें।",
+    },
+    preparationNotes: [
+      { en: "[Preparation Note 1 Placeholder]", hi: "[तैयारी नोट 1 प्लेसहोल्डर]" },
+    ],
     iconName: "heartPulse",
   },
   {
@@ -104,6 +138,13 @@ export const SERVICES_DATA: readonly ClinicServiceItem[] = [
       en: "Replace with an approved consultation topic.",
       hi: "स्वीकृत परामर्श विषय से बदलें।",
     },
+    detailedDescription: {
+      en: "Placeholder detailed overview for Service 4. Replace with verified consultation guidance.",
+      hi: "सेवा 4 के लिए प्लेसहोल्डर विस्तृत विवरण। सत्यापित परामर्श जानकारी से बदलें।",
+    },
+    preparationNotes: [
+      { en: "[Preparation Note 1 Placeholder]", hi: "[तैयारी नोट 1 प्लेसहोल्डर]" },
+    ],
     iconName: "shieldCheck",
   },
 ];
@@ -194,6 +235,14 @@ export const BLOG_PREVIEW_DATA: readonly BlogPreviewItem[] = [
       en: "Placeholder thumbnail for health article 1",
       hi: "स्वास्थ्य लेख 1 के लिए प्लेसहोल्डर चित्र",
     },
+    attribution: { en: "[Attribution Placeholder]", hi: "[स्रोत प्लेसहोल्डर]" },
+    bodyParagraphs: [
+      {
+        en: "Placeholder draft content. Replace with medically reviewed educational copy before publishing.",
+        hi: "प्लेसहोल्डर ड्राफ्ट सामग्री। प्रकाशन से पहले सत्यापित जानकारी से बदलें।",
+      },
+    ],
+    isPlaceholder: true,
   },
   {
     id: "blog-2",
@@ -211,6 +260,14 @@ export const BLOG_PREVIEW_DATA: readonly BlogPreviewItem[] = [
       en: "Placeholder thumbnail for health article 2",
       hi: "स्वास्थ्य लेख 2 के लिए प्लेसहोल्डर चित्र",
     },
+    attribution: { en: "[Attribution Placeholder]", hi: "[स्रोत प्लेसहोल्डर]" },
+    bodyParagraphs: [
+      {
+        en: "Placeholder draft content. Do not treat unverified placeholders as medical advice.",
+        hi: "प्लेसहोल्डर ड्राफ्ट सामग्री। इसे चिकित्सा सलाह न मानें।",
+      },
+    ],
+    isPlaceholder: true,
   },
   {
     id: "blog-3",
@@ -228,6 +285,62 @@ export const BLOG_PREVIEW_DATA: readonly BlogPreviewItem[] = [
       en: "Placeholder thumbnail for health article 3",
       hi: "स्वास्थ्य लेख 3 के लिए प्लेसहोल्डर चित्र",
     },
+    attribution: { en: "[Attribution Placeholder]", hi: "[स्रोत प्लेसहोल्डर]" },
+    bodyParagraphs: [
+      {
+        en: "Placeholder draft content. Replace with verified clinic notes once available.",
+        hi: "प्लेसहोल्डर ड्राफ्ट सामग्री। उपलब्ध होने पर सत्यापित नोट्स से बदलें।",
+      },
+    ],
+    isPlaceholder: true,
+  },
+];
+
+export const CONSULTATION_HOURS: readonly ConsultationSlotItem[] = [
+  {
+    id: "slot-1",
+    days: { en: "[Days Placeholder — e.g. Mon–Sat]", hi: "[दिन प्लेसहोल्डर]" },
+    hours: { en: "[Hours Placeholder]", hi: "[समय प्लेसहोल्डर]" },
+  },
+  {
+    id: "slot-2",
+    days: { en: "[Sunday / Holidays]", hi: "[रविवार / अवकाश]" },
+    hours: { en: "[By Prior Confirmation / Closed]", hi: "[पूर्व पुष्टि के अनुसार / बंद]" },
+  },
+];
+
+export const PRIVACY_SECTIONS: readonly PrivacySectionItem[] = [
+  {
+    id: "no-accounts",
+    heading: { en: "No Patient Accounts or Login", hi: "कोई रोगी खाता या लॉगिन नहीं" },
+    body: {
+      en: "This frontend-only clinic website does not provide patient logins, user profiles, or password authentication.",
+      hi: "यह फ्रंटएंड-केवल क्लिनिक वेबसाइट रोगी लॉगिन, प्रोफ़ाइल या पासवर्ड प्रमाणीकरण प्रदान नहीं करती है।",
+    },
+  },
+  {
+    id: "no-db",
+    heading: { en: "No Website Database or Record Storage", hi: "कोई डेटाबेस या रिकॉर्ड संग्रहण नहीं" },
+    body: {
+      en: "There is no backend server, database, or online medical record storage attached to this site.",
+      hi: "इस साइट से कोई बैकएंड सर्वर, डेटाबेस या ऑनलाइन मेडिकल रिकॉर्ड संग्रहण जुड़ा नहीं है।",
+    },
+  },
+  {
+    id: "whatsapp-channel",
+    heading: { en: "WhatsApp Communication", hi: "WhatsApp संवाद" },
+    body: {
+      en: "Appointment requests open in WhatsApp using click-to-chat links and are handled directly through WhatsApp's own platform terms.",
+      hi: "अपॉइंटमेंट अनुरोध क्लिक-टू-चैट लिंक के माध्यम से WhatsApp में खुलते हैं और WhatsApp की शर्तों के अनुसार संचालित होते हैं।",
+    },
+  },
+  {
+    id: "sensitive-info",
+    heading: { en: "Avoid Sharing Sensitive Records Online", hi: "संवेदनशील रिपोर्ट ऑनलाइन न भेजें" },
+    body: {
+      en: "Please avoid sending sensitive medical reports, government IDs, or unnecessary private details through public or unencrypted channels.",
+      hi: "कृपया सार्वजनिक या अनएन्क्रिप्टेड माध्यमों से संवेदनशील मेडिकल रिपोर्ट, पहचान पत्र या अनावश्यक निजी जानकारी न भेजें।",
+    },
   },
 ];
 
@@ -241,3 +354,11 @@ export const DISCLAIMER_COPY = {
     hi: "यह वेबसाइट प्लेसहोल्डर सामग्री के साथ केवल सूचनात्मक पूर्वावलोकन है। यह चिकित्सा निदान या आपातकालीन सेवा नहीं देती और रोगी डेटा संग्रहीत नहीं करती।",
   },
 };
+
+export function getServiceBySlug(slug: string) {
+  return SERVICES_DATA.find((item) => item.slug === slug);
+}
+
+export function getBlogBySlug(slug: string) {
+  return BLOG_PREVIEW_DATA.find((item) => item.slug === slug);
+}

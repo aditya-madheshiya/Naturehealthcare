@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CLINIC_CONFIG } from "@/lib/constants";
 import { NAV_ITEMS, SERVICES_DATA, DISCLAIMER_COPY } from "@/lib/clinic-data";
 import { buildWhatsAppAppointmentUrl } from "@/lib/whatsapp";
@@ -39,9 +40,9 @@ export function Footer({ locale }: FooterProps) {
             <ul className="mt-3 space-y-2 text-sm text-ink-muted">
               {NAV_ITEMS.map((item) => (
                 <li key={item.key}>
-                  <a href={item.href} className="hover:text-green-medical">
+                  <Link href={item.href} className="hover:text-green-medical">
                     {item.label[locale]}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -54,9 +55,12 @@ export function Footer({ locale }: FooterProps) {
             <ul className="mt-3 space-y-2 text-sm text-ink-muted">
               {SERVICES_DATA.map((service) => (
                 <li key={service.id}>
-                  <a href="#services" className="hover:text-green-medical">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="hover:text-green-medical"
+                  >
                     {service.title[locale]}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -82,20 +86,18 @@ export function Footer({ locale }: FooterProps) {
               >
                 {locale === "hi" ? "अभी कॉल करें" : "Call Now"}
               </a>
-              <a href="#privacy-note" className="text-ink-muted hover:text-ink-dark">
+              <Link href="/privacy" className="text-ink-muted hover:text-ink-dark">
                 {locale === "hi" ? "गोपनीयता नीति" : "Privacy Policy"}
-              </a>
+              </Link>
             </div>
           </div>
         </div>
 
-        <div id="privacy-note">
-          <MedicalDisclaimer
-            title={DISCLAIMER_COPY.title[locale]}
-            body={DISCLAIMER_COPY.body[locale]}
-            className="mt-10"
-          />
-        </div>
+        <MedicalDisclaimer
+          title={DISCLAIMER_COPY.title[locale]}
+          body={DISCLAIMER_COPY.body[locale]}
+          className="mt-10"
+        />
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-line-subtle pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
           <p>
