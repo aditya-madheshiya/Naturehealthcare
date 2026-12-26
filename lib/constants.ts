@@ -9,7 +9,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
     en: "Nature Health Care",
     hi: "नेचर हेल्थ केयर",
   },
-  phoneDisplay: "[+91-00000-00000]",
+  phoneDisplay: "[+91-9125603042]",
   phoneHref: "tel:",
   whatsappNumber: "",
   address: {

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Stethoscope } from "lucide-react";
 import { CLINIC_CONFIG } from "@/lib/constants";
 import { DOCTOR_PROFILE, CONSULTATION_HOURS } from "@/lib/clinic-data";
@@ -8,7 +9,6 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
 export function DoctorContent() {
@@ -30,16 +30,14 @@ export function DoctorContent() {
 
         <Card className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
-            <div
-              role="img"
-              aria-label={DOCTOR_PROFILE.photoAlt[locale]}
-              className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-[0.875rem] border border-dashed border-line-subtle bg-surface-tint p-5 text-center"
-            >
-              <Badge tone="green">next/image slot</Badge>
-              <p className="mt-3 text-sm font-medium text-ink-dark">
-                {locale === "hi" ? "डॉक्टर पोर्ट्रेट प्लेसहोल्डर" : "Doctor Portrait Placeholder"}
-              </p>
-              <p className="mt-1 text-xs text-ink-muted">public/images/doctor-portrait.jpg</p>
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[0.875rem] border border-line-subtle bg-surface-tint">
+              <Image
+                src="/images/doctor.jpg"
+                alt={DOCTOR_PROFILE.photoAlt[locale]}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover object-top"
+              />
             </div>
           </div>
 

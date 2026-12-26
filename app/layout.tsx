@@ -18,8 +18,12 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: "[Clinic Name Placeholder]",
-  description: "Design system setup for clinic website (placeholders only).",
+  title: "Nature Health Care",
+  description: "Nature Health Care",
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({

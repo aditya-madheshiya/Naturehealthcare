@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { CLINIC_CONFIG } from "@/lib/constants";
 import { NAV_ITEMS } from "@/lib/clinic-data";
@@ -18,6 +20,7 @@ interface HeaderProps {
 
 export function Header({ locale, onLocaleChange }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const waHref = buildWhatsAppAppointmentUrl({
     phoneDigits: CLINIC_CONFIG.whatsappNumber,
@@ -38,38 +41,57 @@ export function Header({ locale, onLocaleChange }: HeaderProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
 
+  const isActiveHref = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line-subtle bg-surface-white">
-      <Container className="flex min-h-16 items-center justify-between gap-3 py-2">
+    <header className="sticky top-0 z-50 border-b border-line-subtle bg-surface-white/95 backdrop-blur-sm">
+      <Container className="flex min-h-20 items-center justify-between gap-3 py-2">
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="flex min-w-0 items-center gap-2.5 text-left font-semibold text-ink-dark"
+          className="flex shrink-0 items-center overflow-hidden"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.625rem] border border-line-subtle bg-green-soft text-sm font-bold text-green-medical"
-          >
-            +
-          </span>
-          <span className="truncate text-sm sm:text-base">
-            {CLINIC_CONFIG.name[locale]}
-          </span>
+          <Image
+            src="/images/nature-health-care-logo.webp"
+            alt={
+              locale === "hi"
+                ? "नेचर हेल्थ केयर — प्राकृतिक, सुरक्षित, प्रभावी"
+                : "Nature Health Care — Natural, Safe, Effective"
+            }
+            width={1600}
+            height={520}
+            sizes="(max-width: 640px) 220px, (max-width: 1280px) 300px, 360px"
+            priority
+            className="h-14 w-[220px] object-contain object-left sm:h-16 sm:w-[300px] xl:h-[68px] xl:w-[360px]"
+          />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className="text-sm font-medium text-ink-muted transition-colors hover:text-green-medical"
-            >
-              {item.label[locale]}
-            </Link>
-          ))}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 xl:flex">
+          {NAV_ITEMS.map((item) => {
+            const active = isActiveHref(item.href);
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative whitespace-nowrap py-1.5 text-[14px] tracking-tight transition-colors ${
+                  locale === "hi" ? "font-semibold leading-snug" : "font-semibold"
+                } ${
+                  active
+                    ? "text-green-medical after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-green-medical"
+                    : "text-ink-dark/80 hover:text-green-medical after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-green-medical/70 after:transition-transform after:duration-200 hover:after:scale-x-100"
+                }`}
+              >
+                {item.label[locale]}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 md:flex">
           <LanguageSwitcher locale={locale} onChange={onLocaleChange} />
           <Button
             variant="whatsapp"
@@ -112,16 +134,26 @@ export function Header({ locale, onLocaleChange }: HeaderProps) {
             </div>
 
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-[0.5rem] px-3 py-2.5 text-sm font-medium text-ink-dark transition-colors hover:bg-surface-tint"
-                >
-                  {item.label[locale]}
-                </Link>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const active = isActiveHref(item.href);
+                return (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`rounded-[0.5rem] px-3 py-2.5 text-[15px] tracking-tight transition-colors ${
+                      locale === "hi" ? "font-semibold" : "font-semibold"
+                    } ${
+                      active
+                        ? "bg-green-soft text-green-medical"
+                        : "text-ink-dark hover:bg-surface-tint"
+                    }`}
+                  >
+                    {item.label[locale]}
+                  </Link>
+                );
+              })}
             </nav>
 
             <Button

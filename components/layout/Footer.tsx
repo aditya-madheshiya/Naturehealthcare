@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CLINIC_CONFIG } from "@/lib/constants";
 import { NAV_ITEMS, SERVICES_DATA, DISCLAIMER_COPY } from "@/lib/clinic-data";
@@ -22,9 +23,20 @@ export function Footer({ locale }: FooterProps) {
       <Container>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <p className="text-base font-semibold text-ink-dark">
-              {CLINIC_CONFIG.name[locale]}
-            </p>
+            <Link href="/" className="inline-flex items-center">
+              <Image
+                src="/images/nature-health-care-logo.webp"
+                alt={
+                  locale === "hi"
+                    ? "नेचर हेल्थ केयर — प्राकृतिक, सुरक्षित, प्रभावी"
+                    : "Nature Health Care — Natural, Safe, Effective"
+                }
+                width={1600}
+                height={520}
+                sizes="(max-width: 640px) 240px, 340px"
+                className="h-16 w-[240px] object-contain object-left sm:h-[72px] sm:w-[340px]"
+              />
+            </Link>
             <p className="text-sm text-ink-muted">
               {locale === "hi"
                 ? "प्लेसहोल्डर विवरण: द्विभाषी रोगी जानकारी और WhatsApp अपॉइंटमेंट अनुरोध।"

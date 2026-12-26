@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
 import { CLINIC_CONFIG } from "@/lib/constants";
 import { HERO_COPY } from "@/lib/clinic-data";
@@ -20,8 +21,8 @@ export function HeroSection({ locale }: HeroSectionProps) {
 
   return (
     <section id="top" className="clinic-section bg-surface-white">
-      <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="space-y-5 lg:col-span-7">
+      <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="space-y-5 lg:col-span-6">
           <Badge tone="gold">{HERO_COPY.eyebrow[locale]}</Badge>
           <h1 className="text-3xl font-semibold tracking-tight text-ink-dark sm:text-4xl lg:text-5xl">
             {HERO_COPY.heading[locale]}
@@ -51,21 +52,17 @@ export function HeroSection({ locale }: HeroSectionProps) {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <div
-            role="img"
-            aria-label={HERO_COPY.imageCaption[locale]}
-            className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-[1rem] border border-dashed border-line-subtle bg-surface-tint p-6 text-center clinic-card-shadow"
-          >
-            <span className="rounded-full bg-green-soft px-3 py-1 text-xs font-medium text-green-medical">
-              next/image slot
-            </span>
-            <p className="mt-3 text-sm font-medium text-ink-dark">
-              {HERO_COPY.imageCaption[locale]}
-            </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              public/images/hero-clinic.jpg
-            </p>
+        <div className="lg:col-span-6">
+          <div className="overflow-hidden rounded-[1rem] border border-line-subtle bg-surface-white clinic-card-shadow">
+            <Image
+              src="/images/hero-clinic.jpg"
+              alt={HERO_COPY.imageCaption[locale]}
+              width={1200}
+              height={675}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+              className="h-auto w-full object-contain"
+            />
           </div>
         </div>
       </Container>

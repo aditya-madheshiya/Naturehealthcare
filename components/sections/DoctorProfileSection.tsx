@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { DOCTOR_PROFILE } from "@/lib/clinic-data";
 import type { Locale } from "@/types/clinic";
 import { Container } from "@/components/ui/Container";
@@ -25,15 +26,14 @@ export function DoctorProfileSection({ locale }: DoctorProfileSectionProps) {
 
         <Card className="mt-8 grid items-center gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
-            <div
-              role="img"
-              aria-label={DOCTOR_PROFILE.photoAlt[locale]}
-              className="flex aspect-square w-full flex-col items-center justify-center rounded-[0.875rem] border border-dashed border-line-subtle bg-surface-tint p-4 text-center"
-            >
-              <p className="text-sm font-medium text-ink-dark">
-                {locale === "hi" ? "डॉक्टर फ़ोटो प्लेसहोल्डर" : "Doctor Photo Placeholder"}
-              </p>
-              <p className="mt-1 text-xs text-ink-muted">public/images/doctor.jpg</p>
+            <div className="relative aspect-square w-full overflow-hidden rounded-[0.875rem] border border-line-subtle bg-surface-tint">
+              <Image
+                src="/images/doctor.jpg"
+                alt={DOCTOR_PROFILE.photoAlt[locale]}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover object-top"
+              />
             </div>
           </div>
 
@@ -70,7 +70,7 @@ export function DoctorProfileSection({ locale }: DoctorProfileSectionProps) {
               {DOCTOR_PROFILE.summary[locale]}
             </p>
 
-            <Button variant="outline" href="#services">
+            <Button variant="outline" href="/doctor">
               {locale === "hi" ? "पूरा प्रोफ़ाइल देखें" : "View Full Profile"}
             </Button>
           </div>

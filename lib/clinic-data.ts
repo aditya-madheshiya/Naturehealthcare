@@ -44,7 +44,7 @@ export const HERO_COPY = {
 };
 
 export const DOCTOR_PROFILE: DoctorProfileData = {
-  name: { en: "[Doctor Name Placeholder]", hi: "[डॉक्टर का नाम प्लेसहोल्डर]" },
+  name: { en: "Dr Sahadat Hussain                                                                                                                                                                                                                                             ", hi: "[डॉक्टर का नाम प्लेसहोल्डर]" },
   qualification: {
     en: "[Qualifications Placeholder]",
     hi: "[योग्यता प्लेसहोल्डर]",
