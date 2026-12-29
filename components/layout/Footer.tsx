@@ -85,9 +85,7 @@ export function Footer({ locale }: FooterProps) {
             <p className="tabular-nums text-ink-muted">{CLINIC_CONFIG.phoneDisplay}</p>
             <div className="flex flex-col gap-2 pt-1">
               <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/book"
                 className="font-medium text-green-medical hover:underline"
               >
                 {locale === "hi" ? "WhatsApp अपॉइंटमेंट" : "WhatsApp Appointment"}

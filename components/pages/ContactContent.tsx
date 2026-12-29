@@ -61,7 +61,7 @@ export function ContactContent() {
             </div>
 
             <div className="flex flex-wrap gap-2.5 pt-2">
-              <Button variant="whatsapp" href={waHref} target="_blank" rel="noopener noreferrer">
+              <Button variant="whatsapp" href="/book" >
                 {locale === "hi" ? "WhatsApp अपॉइंटमेंट" : "WhatsApp Appointment"}
               </Button>
               <Button

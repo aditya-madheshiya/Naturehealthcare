@@ -5,9 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { CLINIC_CONFIG } from "@/lib/constants";
 import { NAV_ITEMS } from "@/lib/clinic-data";
-import { buildWhatsAppAppointmentUrl } from "@/lib/whatsapp";
 import type { Locale } from "@/types/clinic";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -21,12 +19,6 @@ interface HeaderProps {
 export function Header({ locale, onLocaleChange }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-
-  const waHref = buildWhatsAppAppointmentUrl({
-    phoneDigits: CLINIC_CONFIG.whatsappNumber,
-    clinicName: CLINIC_CONFIG.name[locale],
-    locale,
-  });
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -93,13 +85,7 @@ export function Header({ locale, onLocaleChange }: HeaderProps) {
 
         <div className="hidden shrink-0 items-center gap-2.5 md:flex">
           <LanguageSwitcher locale={locale} onChange={onLocaleChange} />
-          <Button
-            variant="whatsapp"
-            size="sm"
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <Button variant="whatsapp" size="sm" href="/book">
             {locale === "hi" ? "WhatsApp अपॉइंटमेंट" : "WhatsApp Booking"}
           </Button>
         </div>
@@ -159,9 +145,7 @@ export function Header({ locale, onLocaleChange }: HeaderProps) {
             <Button
               variant="whatsapp"
               size="md"
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/book"
               onClick={() => setMenuOpen(false)}
               className="mt-1 w-full"
             >

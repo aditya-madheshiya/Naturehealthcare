@@ -35,9 +35,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
             <Button
               variant="whatsapp"
               size="lg"
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/book"
             >
               {HERO_COPY.primaryCta[locale]}
             </Button>

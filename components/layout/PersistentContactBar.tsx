@@ -24,9 +24,7 @@ export function PersistentContactBar({ locale }: PersistentContactBarProps) {
       {/* Desktop floating actions */}
       <div className="fixed bottom-6 right-6 z-30 hidden flex-col gap-2.5 md:flex">
         <a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="\book"
           aria-label={waLabel}
           className="inline-flex items-center gap-2 rounded-full bg-wa px-4 py-2.5 text-sm font-semibold text-ink-dark shadow-md transition-colors hover:bg-wa-hover hover:text-surface-white"
         >
@@ -57,9 +55,7 @@ export function PersistentContactBar({ locale }: PersistentContactBarProps) {
           <span>{callLabel}</span>
         </a>
         <a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="\book"
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.625rem] bg-wa px-3 text-sm font-semibold text-ink-dark"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />

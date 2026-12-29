@@ -362,3 +362,9 @@ export function getServiceBySlug(slug: string) {
 export function getBlogBySlug(slug: string) {
   return BLOG_PREVIEW_DATA.find((item) => item.slug === slug);
 }
+
+export const CONSULTATION_TYPES = [
+  { id: "general", label: { en: "General Consultation", hi: "सामान्य परामर्श" } },
+  { id: "followup", label: { en: "Follow-up Visit", hi: "फॉलो-अप विज़िट" } },
+  { id: "tele", label: { en: "Video / Phone Consultation", hi: "वीडियो / फ़ोन परामर्श" } },
+] as const;
